@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Trang chủ</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .comment-box {
+        border: 1px solid #eee;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Xin chào, {{ username }}!</h1>
+    <a href="/logout">Đăng xuất</a>
+    <hr />
+
+    <h3>Bình luận mới nhất</h3>
+    {% for comment in comments %}
+    <div class="comment-box">
+      <strong>{{ comment.user }}:</strong> {{ comment.content }}
+    </div>
+    {% endfor %}
+
+    <h3>Thêm bình luận</h3>
+    <form action="/comment" method="post">
+      <textarea name="content" rows="4" cols="50" required></textarea><br />
+      <button type="submit">Gửi bình luận</button>
+    </form>
+  </body>
+</html>

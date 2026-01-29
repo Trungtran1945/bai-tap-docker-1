@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Đăng nhập</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+      }
+      form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <form method="post">
+      <h2>Đăng nhập Hệ thống</h2>
+      {% if error %}
+      <p style="color: red">{{ error }}</p>
+      {% endif %}
+      <p>Username: <input type="text" name="username" required /></p>
+      <p>Password: <input type="password" name="password" required /></p>
+      <button type="submit">Login</button>
+    </form>
+  </body>
+</html>
